@@ -1,0 +1,17 @@
+# Site block for oblongelement.com. Drop this into the main Caddyfile on the
+# proxy host, or pull it in with `import /path/to/this/Caddyfile`.
+#
+# Caddy has to be a container on the external `caddy-curtisz-bridge` Docker network. The site
+# container publishes no ports and joins that network as the service
+# `oblongelement` (see docker-compose.yml).
+
+www.oblongelement.com {
+	redir https://oblongelement.com{uri} permanent
+}
+
+oblongelement.com {
+	# nginx doesn't compress anything in our config, so Caddy handles it.
+	encode zstd gzip
+
+	reverse_proxy oblongelement:80
+}

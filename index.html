@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oblong Element -- Indie Games by Z</title>
+  <meta name="description" content="Oblong Element is an indie game studio by Z. Home of Into The Dirt and Summer, Harvest, Winter, War." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231a0f2e'/%3E%3Crect x='3' y='5' width='10' height='6' fill='%237b3fb0'/%3E%3Crect x='5' y='7' width='6' height='2' fill='%233ecf7a'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/PressStart2P-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <rect width="16" height="16" fill="#1a0f2e"/>
+          <rect x="2" y="5" width="12" height="6" fill="#7b3fb0"/>
+          <rect x="4" y="7" width="8" height="2" fill="#3ecf7a"/>
+        </svg>
+        Oblong Element
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Games</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-content">
+        <h1 class="hero-brand" id="hero-title" aria-label="Oblong Element">
+          <span class="title-fallback">Oblong Element</span>
+        </h1>
+        <p class="hero-tagline">
+          <span class="tagline-line">Random guy. Weird things.</span>
+          <span class="tagline-line tagline-line-right">Weird guy. Random things.</span>
+        </p>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">↓ scroll</p>
+    </section>
+
+    <hr class="pixel-rule" />
+
+    <section class="games section" id="games">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">Catalog</p>
+          <h2 class="section-title">Games from the oblong</h2>
+          <p class="section-lead">
+            Just try to have a little fun...
+          </p>
+        </div>
+
+        <article class="game">
+          <header class="game-head">
+            <p class="game-meta">Nokiacore Snakewave</p>
+            <h3 class="game-title">Snake</h3>
+          </header>
+          <div class="game-art">
+            <!-- The pixel art is the game: see js/snake.js -->
+            <canvas
+              id="snake-canvas"
+              class="snake-canvas"
+              width="100"
+              height="100"
+              tabindex="0"
+              role="application"
+              aria-label="Snake game. Click or press Enter to play, then use the arrow keys."
+            ></canvas>
+          </div>
+          <div class="game-body">
+            <p class="game-blurb">
+              One of the simplest games, and it stabs at the essential
+              <em>elements</em> of a game: What <em>is</em> a game? What's the
+              point? Fun? Well, what's behind the machinery of Fun? Is life a game?
+              Sure feels like it, sometimes. I thought about using Conway's Game of
+              Life here, instead, to make some point. But is that Fun? Interesting,
+              sure. But there's not really much room for you in that one. Unlike
+              snake. So. Just like life: Drink it in. Go ahead and try it!
+            </p>
+            <ul class="game-links">
+              <li><button type="button" class="btn btn-primary" id="music-start">Click To Play</button></li>
+              <li id="music-toggle-item" hidden>
+                <button type="button" class="btn btn-primary btn-icon" id="music-toggle" aria-label="Pause music"></button>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="game">
+          <header class="game-head">
+            <p class="game-meta">Original Roguelike</p>
+            <h3 class="game-title">Into The Dirt</h3>
+          </header>
+          <div class="game-art game-art-soon" aria-hidden="true">
+            <!-- Into The Dirt pixel art -->
+            <svg viewBox="0 0 64 64" role="img">
+              <rect width="64" height="64" fill="#1a0f2e"/>
+              <!-- dirt layers -->
+              <rect y="28" width="64" height="36" fill="#3d2a1a"/>
+              <rect y="36" width="64" height="28" fill="#2a1a10"/>
+              <rect y="48" width="64" height="16" fill="#1a1008"/>
+              <!-- tunnel -->
+              <rect x="22" y="20" width="20" height="44" fill="#0d0814"/>
+              <rect x="26" y="16" width="12" height="8" fill="#0d0814"/>
+              <!-- lantern glow -->
+              <rect x="28" y="32" width="8" height="8" fill="#b06dff"/>
+              <rect x="30" y="34" width="4" height="4" fill="#6dff9a"/>
+              <!-- adventurer silhouette -->
+              <rect x="30" y="24" width="4" height="4" fill="#e8e0f5"/>
+              <rect x="29" y="28" width="6" height="8" fill="#7b3fb0"/>
+              <rect x="28" y="36" width="3" height="6" fill="#3ecf7a"/>
+              <rect x="33" y="36" width="3" height="6" fill="#3ecf7a"/>
+              <!-- surface grass -->
+              <rect y="26" width="22" height="2" fill="#1a5c3a"/>
+              <rect x="42" y="26" width="22" height="2" fill="#1a5c3a"/>
+              <rect x="4" y="22" width="2" height="4" fill="#3ecf7a"/>
+              <rect x="10" y="20" width="2" height="6" fill="#2a9d8f"/>
+              <rect x="50" y="22" width="2" height="4" fill="#3ecf7a"/>
+              <rect x="56" y="20" width="2" height="6" fill="#2a9d8f"/>
+              <!-- stars -->
+              <rect x="8" y="6" width="2" height="2" fill="#b06dff"/>
+              <rect x="48" y="4" width="2" height="2" fill="#6dff9a"/>
+              <rect x="36" y="8" width="2" height="2" fill="#e8e0f5"/>
+            </svg>
+          </div>
+          <div class="game-body">
+            <p class="game-blurb">
+              A novel roguelike that sends you digging, ascending, and then back down again. 
+			  Every run burrows deeper into the intrigues of the surface world, where you and 
+			  your heroes will have to choose your own fate. Think Shattered Pixel Dungeon 
+			  meets Dwarf Fortress out back behind the bar, by the dumpster after last call. 
+			  This is an original labor of love, years in the making.
+            </p>
+            <ul class="game-links">
+              <li><button type="button" class="btn btn-primary" data-soon>Download (Android)</button></li>
+              <li><button type="button" class="btn btn-primary" data-soon>Download (PC)</button></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="game">
+          <header class="game-head">
+            <p class="game-meta">Stardew Valley Expansion Mod</p>
+            <h3 class="game-title">Summer, Harvest, Winter, War</h3>
+          </header>
+          <div class="game-art game-art-soon" aria-hidden="true">
+            <!-- SHWW pixel art -- farm + war -->
+            <svg viewBox="0 0 64 64" role="img">
+              <rect width="64" height="64" fill="#1a0f2e"/>
+              <!-- sky gradient bands -->
+              <rect y="0" width="64" height="16" fill="#3d1f6b"/>
+              <rect y="16" width="64" height="12" fill="#2a1a40"/>
+              <!-- sun -->
+              <rect x="46" y="6" width="8" height="8" fill="#b06dff"/>
+              <rect x="48" y="8" width="4" height="4" fill="#6dff9a"/>
+              <!-- fields -->
+              <rect y="28" width="64" height="36" fill="#1a5c3a"/>
+              <rect y="28" width="64" height="4" fill="#3ecf7a"/>
+              <!-- crop rows -->
+              <rect x="4" y="36" width="2" height="6" fill="#2a9d8f"/>
+              <rect x="10" y="34" width="2" height="8" fill="#6dff9a"/>
+              <rect x="16" y="36" width="2" height="6" fill="#2a9d8f"/>
+              <rect x="22" y="34" width="2" height="8" fill="#3ecf7a"/>
+              <!-- trench / front line -->
+              <rect x="32" y="40" width="32" height="10" fill="#2a1a10"/>
+              <rect x="32" y="38" width="32" height="2" fill="#3d2a1a"/>
+              <!-- barricade -->
+              <rect x="36" y="34" width="4" height="6" fill="#5a4030"/>
+              <rect x="44" y="32" width="4" height="8" fill="#5a4030"/>
+              <rect x="52" y="34" width="4" height="6" fill="#5a4030"/>
+              <!-- soldier figure -->
+              <rect x="40" y="28" width="4" height="4" fill="#e8e0f5"/>
+              <rect x="39" y="32" width="6" height="6" fill="#7b3fb0"/>
+              <!-- farmhouse -->
+              <rect x="6" y="44" width="16" height="12" fill="#3d1f6b"/>
+              <rect x="4" y="40" width="20" height="4" fill="#7b3fb0"/>
+              <rect x="12" y="48" width="4" height="8" fill="#1a0f2e"/>
+              <rect x="8" y="46" width="3" height="3" fill="#6dff9a"/>
+              <!-- smoke / shell trail -->
+              <rect x="56" y="18" width="2" height="2" fill="#a898c4"/>
+              <rect x="54" y="22" width="2" height="2" fill="#a898c4"/>
+              <rect x="58" y="26" width="2" height="2" fill="#7b3fb0"/>
+            </svg>
+          </div>
+          <div class="game-body">
+            <p class="game-blurb">
+              This free expansion mod for Stardew Valley takes you to the front lines of
+              the war with the Gotoro Empire. Maybe you want more adventure in your life. Maybe 
+			  the cause is calling to you. Or maybe you just need the money. Trade comfort for 
+			  courage and join the army! The seasons on the front are strange, but one 
+			  thing's for sure: Your life will never be the same. Inspired by the creator's own
+			  wartime experiences.
+            </p>
+            <ul class="game-links">
+              <li><button type="button" class="btn btn-primary" data-soon>Nexus Mods</button></li>
+              <li><button type="button" class="btn btn-primary" data-soon>ModDrop</button></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">Oblong Element</p>
+      <p class="footer-copy">© <span id="year"></span> Z · oblongelement.com</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/title.js"></script>
+  <script src="js/snake.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/soon.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

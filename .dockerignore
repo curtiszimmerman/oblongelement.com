@@ -1,0 +1,9 @@
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+.dockerignore
+*.md
+.DS_Store
+# Only the site's own mp3 ships in the image, not the source video audio
+sound/*.opus

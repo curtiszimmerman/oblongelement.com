@@ -4,6 +4,11 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:80"
+    volumes:
+      - ./config/nginx-dev-api.conf:/etc/nginx/dev.d/api.conf:ro
+    # nginx looks up the API's name when it starts, so the API has to exist first.
+    depends_on:
+      - oblongelement-api
 
   oblongelement-api:
     build:

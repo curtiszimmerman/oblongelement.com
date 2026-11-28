@@ -148,5 +148,7 @@ It uses only the Go standard library. `--latest FILE` reads the newest version f
 instead of GitHub, which is handy for testing an update against a build on this machine.
 
 In Docker, `docker compose -f docker-compose.dev.yml up -d --build` serves the site on
-`127.0.0.1:8080` and the API on `127.0.0.1:8090`. In production, Caddy sends `/api/*` to the API
+`127.0.0.1:8080` and the API on `127.0.0.1:8090`. The site's nginx also forwards `/api/` to the API
+(`config/nginx-dev-api.conf`), so links like the download buttons work on 8080 the way they do in
+production. In production, Caddy sends `/api/*` to the API
 and everything else to the site (`config/Caddyfile`).

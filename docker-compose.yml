@@ -1,9 +1,23 @@
 services:
-  # The service name is how Caddy finds this site on the shared network, so it
-  # has to be unique across everything attached to caddy-curtisz-bridge.
+  # The service names are how Caddy finds this site on the shared network, so they
+  # have to be unique across everything attached to caddy-curtisz-bridge.
   oblongelement-web:
     build: .
     restart: unless-stopped
+    networks:
+      - caddy-curtisz-bridge
+
+  # Takes in the games' pings and appends them to ./data/pings.jsonl (see docs/game-api.md).
+  # It runs as the user who owns ./data, set with DATA_UID and DATA_GID in .env when that
+  # isn't 1000:1000.
+  oblongelement-api:
+    build:
+      context: .
+      dockerfile: src/api/Dockerfile
+    restart: unless-stopped
+    user: "${DATA_UID:-1000}:${DATA_GID:-1000}"
+    volumes:
+      - ./data:/data
     networks:
       - caddy-curtisz-bridge
 

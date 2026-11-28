@@ -1,3 +1,10 @@
 # Compiled Python
 __pycache__/
 *.pyc
+
+# Pings from the games. Only the placeholder that keeps the directory around is tracked.
+/data/*
+!/data/.gitkeep
+
+# Per-host settings for docker compose, like DATA_UID and DATA_GID
+.env

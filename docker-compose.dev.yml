@@ -4,3 +4,14 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:80"
+
+  oblongelement-api:
+    build:
+      context: .
+      dockerfile: src/api/Dockerfile
+    restart: unless-stopped
+    user: "${DATA_UID:-1000}:${DATA_GID:-1000}"
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8090:8090"

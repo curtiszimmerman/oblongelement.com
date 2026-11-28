@@ -7,3 +7,7 @@ docker-compose.yml
 .DS_Store
 # Only the site's own mp3 ships in the image, not the source video audio
 sound/*.opus
+
+# Runtime data and per-host settings never go into an image
+data
+.env

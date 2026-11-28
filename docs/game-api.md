@@ -1,9 +1,8 @@
 # Game API
 
 The games ping this API when they're installed and every time they start. It tells them the
-newest version, and it's where we'd collect the little we know about who plays. `server.py` is a
-reference handler: it answers every request correctly and stores nothing. Storing pings is left to
-`record()` in it.
+newest version, and it's where we collect the little we know about who plays. The server is in
+`src/api/` and its tests are in `tests/api/`.
 
 Only one game uses it so far: Somewhere, the Sun Still Rises (`sun-still-rises`).
 
@@ -91,9 +90,32 @@ release's copy at
 and the server fetches it from there, keeping it for five minutes. Publishing a release is all it
 takes to update the server.
 
+## Where pings are kept
+
+Every ping the server accepts is appended to `data/pings.jsonl` as one line of JSON:
+
+```json
+{"time":"2026-11-28T14:03:12.481Z","ip":"203.0.113.9","user_agent":"…","method":"POST","path":"/api/games/sun-still-rises/v1/install","game":"sun-still-rises","ping":"install","body":{"install_id":"…","version":"0.0.10-beta"}}
+```
+
+`body` is exactly what the game sent, unknown fields included, squeezed onto the one line. `time`
+is UTC. `ip` is the last entry of the `X-Forwarded-For` header, which is the one Caddy adds, or the
+connection's address when there's no header.
+
+A refused request isn't written. If the server can't write a ping, it answers `500`, so the game
+sends its install ping again on its next start.
+
+In Docker, `./data` on the host is mounted at `/data` in the container, which runs as the user
+who owns `./data`. That's 1000:1000 unless `DATA_UID` and `DATA_GID` are set in `.env`.
+
 ## Running it
 
-    python3 api/server.py --port 8090
+    go run ./src/api/cmd/oblongelement-api --pings data/pings.jsonl
+    go test ./...
 
-It uses only the Python standard library. `--latest FILE` reads the newest version from a local
-file instead of GitHub, which is handy for testing an update against a build on this machine.
+It uses only the Go standard library. `--latest FILE` reads the newest version from a local file
+instead of GitHub, which is handy for testing an update against a build on this machine.
+
+In Docker, `docker compose -f docker-compose.dev.yml up -d --build` serves the site on
+`127.0.0.1:8080` and the API on `127.0.0.1:8090`. In production, Caddy sends `/api/*` to the API
+and everything else to the site (`config/Caddyfile`).

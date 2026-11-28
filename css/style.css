@@ -36,6 +36,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 64px; /* the sticky header's height, so "#games" links don't land under it */
   image-rendering: pixelated;
 }
 
@@ -358,6 +359,7 @@ main:focus {
   position: relative;
   width: 100%;
   overflow: hidden;
+  --dome-size: 14rem; /* resting size of the backdrop behind the "scroll" hint: big enough to cover the text */
 }
 
 .hero-content {
@@ -491,12 +493,21 @@ main:focus {
   color: var(--ink);
 }
 
-/* Scroll hint */
+/* Scroll hint. It's a link to the games section, and it's as big as the semicircle
+   behind it (.hero::after), so clicking anywhere on that bubble scrolls down, not
+   just clicking the text. */
 .scroll-hint {
   position: absolute;
-  bottom: 1.5rem;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
+  width: var(--dome-size);
+  height: calc(var(--dome-size) / 2);
+  border-radius: calc(var(--dome-size) / 2) calc(var(--dome-size) / 2) 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.5rem;
   font-family: var(--font-pixel);
   font-size: clamp(0.85rem, 1.61vw, 0.98rem);
   color: var(--green);
@@ -516,7 +527,6 @@ main:focus {
   left: 50%;
   bottom: 0; /* the flat edge sits right on the horizontal line under the hero section */
   --ping-size: max(100vw, 2 * (100vh - 64px));
-  --dome-size: 14rem; /* resting size of the backdrop: big enough to cover the "scroll" text */
   width: var(--dome-size);
   height: var(--dome-size);
   transform: translate(-50%, 50%);

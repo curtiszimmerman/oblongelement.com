@@ -1,7 +1,7 @@
 services:
   # The service name is how Caddy finds this site on the shared network, so it
   # has to be unique across everything attached to caddy-curtisz-bridge.
-  oblongelement:
+  oblongelement-web:
     build: .
     restart: unless-stopped
     networks:

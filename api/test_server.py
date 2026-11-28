@@ -31,6 +31,7 @@ class GameApiTest(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.httpd.shutdown()
+        cls.httpd.server_close()
         pathlib.Path(cls.latest_file.name).unlink()
 
     def post(self, path, body):

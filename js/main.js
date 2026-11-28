@@ -2,6 +2,16 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* Keep --header-height (css/style.css) equal to the header's real height. It
+     changes when the nav wraps onto two rows on narrow screens, and the hero and
+     the "#games" scroll offset are sized from it. */
+  const header = document.querySelector(".site-header");
+  if (header && "ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+    }).observe(header);
+  }
+
   /* Full-page pixel particle field shared by every page */
   const particleLayer = document.createElement("div");
   const canvas = document.createElement("canvas");

@@ -10,6 +10,9 @@
 }
 
 :root {
+  /* The sticky header's height. 64px is right when the nav fits on one row; on
+     phones it wraps onto two, and js/main.js sets the real height here. */
+  --header-height: 64px;
   --purple-deep: #1a0f2e;
   --purple-mid: #3d1f6b;
   --purple: #7b3fb0;
@@ -36,7 +39,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 64px; /* the sticky header's height, so "#games" links don't land under it */
+  scroll-padding-top: var(--header-height); /* so "#games" links don't land under the header */
   image-rendering: pixelated;
 }
 
@@ -261,6 +264,25 @@ a:hover {
   filter: brightness(1.12);
 }
 
+/* On phones the nav wraps onto two rows, and a toggle between the brand and the
+   links ends up on top of them. So there it leaves the row and hangs from the
+   header's bottom border, centered, covering the border so it looks attached.
+   Any higher and it would cover the links. (The sticky header is what it's
+   positioned against.) */
+@media (max-width: 699px) {
+  .nav-music {
+    position: absolute;
+    left: 50%;
+    bottom: 0; /* the top of the header's bottom border */
+    height: 0;
+    transform: translateX(-50%);
+  }
+
+  .nav-music-toggle {
+    top: 0;
+  }
+}
+
 .nav-music-toggle:focus-visible {
   outline: 3px solid var(--green-bright);
   outline-offset: 8px;
@@ -350,8 +372,13 @@ main:focus {
 
 /* ----- Hero ----- */
 
+/* The hero fills exactly the screen below the header, which puts the "scroll" hint
+   on the bottom edge. On phones, 100vh is the height with the browser's address bar
+   hidden, so the hero came out taller than the screen when the page loads. 100svh is
+   the height with the bar showing. Browsers that don't know svh use the vh line. */
 .hero {
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -529,7 +556,8 @@ main:focus {
   position: absolute;
   left: 50%;
   bottom: 0; /* the flat edge sits right on the horizontal line under the hero section */
-  --ping-size: max(100vw, 2 * (100vh - 64px));
+  --ping-size: max(100vw, 2 * (100vh - var(--header-height)));
+  --ping-size: max(100vw, 2 * (100svh - var(--header-height)));
   width: var(--dome-size);
   height: var(--dome-size);
   transform: translate(-50%, 50%);

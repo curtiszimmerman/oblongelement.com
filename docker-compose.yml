@@ -9,13 +9,15 @@ services:
 
   # Takes in the games' pings and appends them to ./data/pings.jsonl (see docs/game-api.md).
   # It runs as the user who owns ./data, set with DATA_UID and DATA_GID in .env when that
-  # isn't 1000:1000.
+  # isn't 1000:1000. API_REFRESH_TOKEN in .env turns on the refresh endpoint.
   oblongelement-api:
     build:
       context: .
       dockerfile: src/api/Dockerfile
     restart: unless-stopped
     user: "${DATA_UID:-1000}:${DATA_GID:-1000}"
+    environment:
+      API_REFRESH_TOKEN: ${API_REFRESH_TOKEN:-}
     volumes:
       - ./data:/data
     networks:

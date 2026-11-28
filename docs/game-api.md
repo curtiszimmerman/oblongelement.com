@@ -90,6 +90,25 @@ release's copy at
 and the server fetches it from there, keeping it for five minutes. Publishing a release is all it
 takes to update the server.
 
+### Refreshing it right away
+
+To skip the five minute wait after publishing, the release script can ask the server to fetch
+`latest.json` now:
+
+    curl -X POST -H "Authorization: Bearer $API_REFRESH_TOKEN" \
+        https://oblongelement.com/api/games/somewhere-valley/v1/refresh
+
+The server reads the token from its `API_REFRESH_TOKEN` environment variable, which docker compose
+takes from `.env`. Without it, the endpoint doesn't exist and answers `404`.
+
+| Status | Meaning |
+| --- | --- |
+| `200` | Fetched. The reply is `{"latest": …}`, just like a ping's, so the script can check the version. |
+| `401` | The token is missing or wrong. Nothing was fetched. |
+| `502` | GitHub couldn't be reached or didn't have a valid `latest.json`. The reply's `error` says why. The server keeps telling the games about the version it had before. |
+
+A refresh isn't written to the pings file.
+
 ## Where pings are kept
 
 Every ping the server accepts is appended to `data/pings.jsonl` as one line of JSON:

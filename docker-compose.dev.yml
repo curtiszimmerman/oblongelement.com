@@ -11,6 +11,8 @@ services:
       dockerfile: src/api/Dockerfile
     restart: unless-stopped
     user: "${DATA_UID:-1000}:${DATA_GID:-1000}"
+    environment:
+      API_REFRESH_TOKEN: ${API_REFRESH_TOKEN:-}
     volumes:
       - ./data:/data
     ports:

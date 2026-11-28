@@ -5,6 +5,7 @@ package api
 
 import (
 	"bytes"
+	"crypto/subtle"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -36,6 +37,9 @@ type Config struct {
 	LatestFile string
 	// PingsPath is the file pings are appended to, one JSON object per line.
 	PingsPath string
+	// RefreshToken is what a release script has to send to make us fetch latest.json
+	// right away. When it's empty, there's no refresh endpoint.
+	RefreshToken string
 	// Log gets the errors the games never see. It defaults to the standard logger.
 	Log *log.Logger
 }
@@ -96,20 +100,27 @@ func (s *Server) Close() error {
 }
 
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	// The path is /api/games/<game>/v1/<ping>.
+	// The path is /api/games/<game>/v1/<endpoint>, where the endpoint is one of the
+	// pings or "refresh".
 	parts := strings.Split(strings.Trim(r.URL.Path, "/"), "/")
-	if len(parts) != 5 || parts[0] != "api" || parts[1] != "games" || parts[3] != "v1" || !pings[parts[4]] {
+	if len(parts) != 5 || parts[0] != "api" || parts[1] != "games" || parts[3] != "v1" {
 		reply(w, http.StatusNotFound, map[string]string{"error": "not found"})
 		return
 	}
-	game, ping := parts[2], parts[4]
-	if _, ok := s.cfg.Games[game]; !ok {
+	game, endpoint := parts[2], parts[4]
+	_, knownGame := s.cfg.Games[game]
+	isRefresh := endpoint == "refresh" && s.cfg.RefreshToken != ""
+	if !knownGame || !(pings[endpoint] || isRefresh) {
 		reply(w, http.StatusNotFound, map[string]string{"error": "not found"})
 		return
 	}
 	if r.Method != http.MethodPost {
 		w.Header().Set("Allow", http.MethodPost)
 		reply(w, http.StatusMethodNotAllowed, map[string]string{"error": "use POST"})
+		return
+	}
+	if isRefresh {
+		s.refresh(w, r, game)
 		return
 	}
 
@@ -132,7 +143,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		Method:    r.Method,
 		Path:      r.URL.Path,
 		Game:      game,
-		Ping:      ping,
+		Ping:      endpoint,
 		Body:      body,
 	})
 	if err != nil {
@@ -141,6 +152,25 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	reply(w, http.StatusOK, map[string]json.RawMessage{"latest": s.latestFor(game)})
+}
+
+// refresh answers a release script that wants latest.json fetched now. The token is
+// compared in constant time, so nobody can work it out a byte at a time from how
+// long the answer takes.
+func (s *Server) refresh(w http.ResponseWriter, r *http.Request, game string) {
+	given, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
+	if !ok || subtle.ConstantTimeCompare([]byte(given), []byte(s.cfg.RefreshToken)) != 1 {
+		w.Header().Set("WWW-Authenticate", "Bearer")
+		reply(w, http.StatusUnauthorized, map[string]string{"error": "a valid refresh token is required"})
+		return
+	}
+	value, err := s.refreshLatest(game)
+	if err != nil {
+		s.log.Printf("couldn't refresh %s's latest.json: %v", game, err)
+		reply(w, http.StatusBadGateway, map[string]string{"error": err.Error()})
+		return
+	}
+	reply(w, http.StatusOK, map[string]json.RawMessage{"latest": value})
 }
 
 // isJSONObject is true for exactly one JSON object, with nothing after it.
@@ -207,6 +237,22 @@ func (s *Server) latestFor(game string) json.RawMessage {
 	}
 	s.latest[game] = cachedLatest{fetchedAt: time.Now(), value: value}
 	return value
+}
+
+// refreshLatest fetches the game's latest.json now, whatever's cached. If that fails,
+// the cached version stays, so the games keep hearing about the last good one.
+func (s *Server) refreshLatest(game string) (json.RawMessage, error) {
+	if s.cfg.LatestFile != "" {
+		return s.latestFor(game), nil // it's read fresh every time anyway
+	}
+	s.latestMu.Lock()
+	defer s.latestMu.Unlock()
+	value, err := s.fetchLatest(s.cfg.Games[game])
+	if err != nil {
+		return nil, err
+	}
+	s.latest[game] = cachedLatest{fetchedAt: time.Now(), value: value}
+	return value, nil
 }
 
 func (s *Server) fetchLatest(url string) (json.RawMessage, error) {

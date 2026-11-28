@@ -11,6 +11,7 @@ import (
 	"flag"
 	"log"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/curtiszimmerman/oblongelement.com/src/api"
@@ -27,9 +28,15 @@ func main() {
 	latestFile := flag.String("latest", "", "answer with this latest.json instead of fetching it from GitHub")
 	flag.Parse()
 
-	server, err := api.New(api.Config{Games: games, LatestFile: *latestFile, PingsPath: *pingsPath})
+	// The token comes from the environment rather than a flag, so it doesn't show up
+	// in the process list.
+	refreshToken := os.Getenv("API_REFRESH_TOKEN")
+	server, err := api.New(api.Config{Games: games, LatestFile: *latestFile, PingsPath: *pingsPath, RefreshToken: refreshToken})
 	if err != nil {
 		log.Fatal(err)
+	}
+	if refreshToken == "" {
+		log.Print("API_REFRESH_TOKEN isn't set, so the refresh endpoint is off")
 	}
 	defer server.Close()
 

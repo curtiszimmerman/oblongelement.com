@@ -1,6 +1,11 @@
 (() => {
+  /* The site's version, shown in the footer of every page. Bump it here when releasing. */
+  const SITE_VERSION = "v0.0.9";
+
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  const versionEl = document.getElementById("site-version");
+  if (versionEl) versionEl.textContent = SITE_VERSION;
 
   /* Keep --header-height (css/style.css) equal to the header's real height. It
      changes when the nav wraps onto two rows on narrow screens, and the hero and

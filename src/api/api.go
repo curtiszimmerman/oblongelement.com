@@ -101,16 +101,24 @@ func (s *Server) Close() error {
 
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// The path is /api/games/<game>/v1/<endpoint>, where the endpoint is one of the
-	// pings or "refresh".
+	// pings, "refresh", or "download/<package>".
 	parts := strings.Split(strings.Trim(r.URL.Path, "/"), "/")
-	if len(parts) != 5 || parts[0] != "api" || parts[1] != "games" || parts[3] != "v1" {
+	if len(parts) < 5 || parts[0] != "api" || parts[1] != "games" || parts[3] != "v1" {
 		reply(w, http.StatusNotFound, map[string]string{"error": "not found"})
 		return
 	}
-	game, endpoint := parts[2], parts[4]
-	_, knownGame := s.cfg.Games[game]
+	game := parts[2]
+	if _, ok := s.cfg.Games[game]; !ok {
+		reply(w, http.StatusNotFound, map[string]string{"error": "not found"})
+		return
+	}
+	if len(parts) == 6 && parts[4] == "download" {
+		s.download(w, r, game, parts[5])
+		return
+	}
+	endpoint := parts[4]
 	isRefresh := endpoint == "refresh" && s.cfg.RefreshToken != ""
-	if !knownGame || !(pings[endpoint] || isRefresh) {
+	if len(parts) != 5 || !(pings[endpoint] || isRefresh) {
 		reply(w, http.StatusNotFound, map[string]string{"error": "not found"})
 		return
 	}
@@ -171,6 +179,29 @@ func (s *Server) refresh(w http.ResponseWriter, r *http.Request, game string) {
 		return
 	}
 	reply(w, http.StatusOK, map[string]json.RawMessage{"latest": value})
+}
+
+// download sends the browser on to the newest build of one kind of package (apk,
+// appimage, deb or tarball), as listed in latest.json. The build files are named
+// by version, so this is how the site's download buttons always get the newest one.
+func (s *Server) download(w http.ResponseWriter, r *http.Request, game, pkg string) {
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		w.Header().Set("Allow", "GET, HEAD")
+		reply(w, http.StatusMethodNotAllowed, map[string]string{"error": "use GET"})
+		return
+	}
+	var latest struct {
+		Files map[string]struct {
+			URL string `json:"url"`
+		} `json:"files"`
+	}
+	value := s.latestFor(game)
+	// Only https, so a bad latest.json can't send people somewhere unencrypted.
+	if value == nil || json.Unmarshal(value, &latest) != nil || !strings.HasPrefix(latest.Files[pkg].URL, "https://") {
+		reply(w, http.StatusNotFound, map[string]string{"error": "that build isn't available yet"})
+		return
+	}
+	http.Redirect(w, r, latest.Files[pkg].URL, http.StatusFound)
 }
 
 // isJSONObject is true for exactly one JSON object, with nothing after it.

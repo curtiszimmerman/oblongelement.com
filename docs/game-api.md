@@ -109,6 +109,18 @@ takes from `.env`. Without it, the endpoint doesn't exist and answers `404`.
 
 A refresh isn't written to the pings file.
 
+## Download links
+
+The site's download buttons can't link straight to a build, because build files are named by
+version. Instead they link to
+
+    GET /api/games/<game>/v1/download/<package>
+
+which redirects (`302`) to `latest.files.<package>.url` from the cached `latest.json`, so a
+refresh moves the buttons to a new release too. `<package>` is `apk`, `appimage`, `deb` or
+`tarball`. It answers `404` when there's no release yet, when `latest.json` doesn't list that
+package, or when its URL isn't `https`. Downloads aren't written to the pings file.
+
 ## Where pings are kept
 
 Every ping the server accepts is appended to `data/pings.jsonl` as one line of JSON:

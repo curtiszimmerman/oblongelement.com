@@ -4,7 +4,7 @@ The games ping this API when they're installed and every time they start. It tel
 newest version, and it's where we collect the little we know about who plays. The server is in
 `src/api/` and its tests are in `tests/api/`.
 
-Only one game uses it so far: Somewhere, the Sun Still Rises (`sun-still-rises`).
+Only one game uses it so far: Somewhere Valley (`somewhere-valley`).
 
 ## Endpoints
 
@@ -59,7 +59,7 @@ older server. A missing field is treated as empty.
     "version": "0.0.10-beta",
     "notes": "What's new, as plain text.",
     "files": {
-      "apk":      {"url": "https://github.com/.../sun-still-rises-v0.0.10-beta-android.apk", "sha256": "…", "size": 111054895},
+      "apk":      {"url": "https://github.com/.../somewhere-valley-v0.0.10-beta-android.apk", "sha256": "…", "size": 111054895},
       "appimage": {"url": "…", "sha256": "…", "size": 0},
       "deb":      {"url": "…", "sha256": "…", "size": 0},
       "tarball":  {"url": "…", "sha256": "…", "size": 0}
@@ -80,12 +80,12 @@ Errors: `400` for a body that isn't a JSON object or is too big, `404` for any o
 ## Where the newest version comes from
 
 Each release is published to the public repo
-[sun-still-rises-releases](https://github.com/curtiszimmerman/sun-still-rises-releases) with a
+[somewhere-valley-releases](https://github.com/curtiszimmerman/somewhere-valley-releases) with a
 `latest.json` beside the builds, holding exactly the `latest` object above.
 `scripts/publish_release.sh` in the game's repo writes it. GitHub always serves the newest
 release's copy at
 
-    https://github.com/curtiszimmerman/sun-still-rises-releases/releases/latest/download/latest.json
+    https://github.com/curtiszimmerman/somewhere-valley-releases/releases/latest/download/latest.json
 
 and the server fetches it from there, keeping it for five minutes. Publishing a release is all it
 takes to update the server.
@@ -95,7 +95,7 @@ takes to update the server.
 Every ping the server accepts is appended to `data/pings.jsonl` as one line of JSON:
 
 ```json
-{"time":"2026-11-28T14:03:12.481Z","ip":"203.0.113.9","user_agent":"…","method":"POST","path":"/api/games/sun-still-rises/v1/install","game":"sun-still-rises","ping":"install","body":{"install_id":"…","version":"0.0.10-beta"}}
+{"time":"2026-11-28T14:03:12.481Z","ip":"203.0.113.9","user_agent":"…","method":"POST","path":"/api/games/somewhere-valley/v1/install","game":"somewhere-valley","ping":"install","body":{"install_id":"…","version":"0.0.10-beta"}}
 ```
 
 `body` is exactly what the game sent, unknown fields included, squeezed onto the one line. `time`

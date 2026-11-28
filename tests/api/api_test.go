@@ -24,7 +24,7 @@ import (
 
 const latestJSON = `{"version":"0.0.10-beta","notes":"New things.","files":{"apk":{"url":"https://example.invalid/a.apk","sha256":"ab","size":3}}}`
 
-const game = "sun-still-rises"
+const game = "somewhere-valley"
 
 // fakeGitHub serves latestJSON and counts how often it's asked.
 func fakeGitHub(t *testing.T) (*httptest.Server, *atomic.Int32) {
@@ -143,7 +143,7 @@ func TestAPingIsWrittenAsOneLineWithTheConnectionAndTheWholeBody(t *testing.T) {
 
 	// The body spans lines and has a field the spec doesn't know, to check it's kept whole on one line.
 	body := "{\n  \"install_id\": \"x\",\n  \"build\": \"dev\",\n  \"surprise\": [1, 2]\n}"
-	post(t, base+"/api/games/"+game+"/v1/install", body, map[string]string{"User-Agent": "SunStillRises/0.0.9"})
+	post(t, base+"/api/games/"+game+"/v1/install", body, map[string]string{"User-Agent": "SomewhereValley/0.0.9"})
 
 	records := readRecords(t, pings)
 	if len(records) != 1 {
@@ -153,7 +153,7 @@ func TestAPingIsWrittenAsOneLineWithTheConnectionAndTheWholeBody(t *testing.T) {
 	if r.Game != game || r.Ping != "install" || r.Method != "POST" || r.Path != "/api/games/"+game+"/v1/install" {
 		t.Fatalf("wrong request info: %+v", r)
 	}
-	if r.UserAgent != "SunStillRises/0.0.9" {
+	if r.UserAgent != "SomewhereValley/0.0.9" {
 		t.Fatalf("user agent %q", r.UserAgent)
 	}
 	if r.IP != "127.0.0.1" {

@@ -18,7 +18,7 @@ import (
 
 // Each game's latest.json, which GitHub serves from the newest release of its releases repo.
 var games = map[string]string{
-	"sun-still-rises": "https://github.com/curtiszimmerman/sun-still-rises-releases/releases/latest/download/latest.json",
+	"somewhere-valley": "https://github.com/curtiszimmerman/somewhere-valley-releases/releases/latest/download/latest.json",
 }
 
 func main() {
